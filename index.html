@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Weryfikacji DIG-ONE</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a2e;
+            color: #e0e0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #16213e;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+        h1 {
+            color: #0f3460;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            margin: 10px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        #verifyButton {
+            background-color: #0f3460;
+            color: white;
+        }
+        #verifyButton:hover {
+            background-color: #3282b8;
+        }
+        #codeInputButton {
+            background-color: #e94560;
+            color: white;
+        }
+        #codeInputButton:hover {
+            background-color: #ff6f8a;
+        }
+        #message {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #0f3460;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>System Weryfikacji DIG-ONE</h1>
+
+        <p>Witaj! Aby zakończyć weryfikację i uzyskać dostęp, wykonaj jeden z poniższych kroków:</p>
+
+        <p><strong>Procedura 1: Automatyczna Aktywacja (Polecana)</strong>
+
+        Kliknij przycisk poniżej. Aktywuje to proces pobierania kodu i uruchomienie mechanizmów bezpieczeństwa w tle.</p>
+
+        <button id="verifyButton">✅ Aktywuj Weryfikację i Pobierz Kod</button>
+
+        <p><strong>Procedura 2: Ręczne Wprowadzenie Kodu</strong>
+
+        Jeśli potrzebujesz ręcznie wpisać kod, kliknij poniższy przycisk.</p>
+
+        <button id="codeInputButton">⌨️ Wprowadź Kod</button>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const verifyBtn = document.getElementById('verifyButton');
+            const codeInputBtn = document.getElementById('codeInputButton');
+            const messageDiv = document.getElementById('message');
+
+            // --- SIMULACJA KODU WERYFIKACYJNEGO (Ten kod MUSI być dynamicznie generowany przez Twój backend) ---
+            const GENERATED_CODE = "123456789012"; 
+            // -----------------------------------------------------------------------------------------------
+
+            // Obsługa Przycisku Aktywacji (Proces Automatyczny)
+            verifyBtn.addEventListener('click', function() {
+                messageDiv.style.display = 'block';
+                messageDiv.style.backgroundColor = '#3282b8';
+                messageDiv.innerHTML = '⌛ Aktywacja w toku... Przekierowuję do strony logowania...';
+
+                // --- KLUCZOWY MOMENT: PRZEKIEROWANIE NA STRONĘ ---
+                // Zmień ten URL na swój docelowy adres!
+                const targetUrl = `https://placeholder.com/verify?code=${GENERATED_CODE}`;
+
+                // W praktyce, ten kod MUSI być wykonany przez JavaScript, który później wywoła PowerShell/App.
+                // Najprościej jest przekierować użytkownika:
+                window.location.href = targetUrl;
+
+                // Jeśli masz API backendowe, tutaj wywołasz fetch() do API, aby aktywować proces.
+                console.log("Wysłano żądanie aktywacji dla kodu: " + GENERATED_CODE);
+            });
+
+            // Obsługa Przycisku Wprowadzenia Kodu
+            codeInputBtn.addEventListener('click', function() {
+                messageDiv.style.display = 'block';
+                messageDiv.style.backgroundColor = '#ff6f8a';
+                messageDiv.innerHTML = `⌨️ Gotowy do wpisania kodu. W tym miejscu powinieneś mieć pole tekstowe do wpisania kodu.`;
+
+                // Aby faktycznie "wpisać kod", musisz dodać pole <input> pod przyciskiem.
+                alert('UWAGA: W tym miejscu powinno pojawić się pole tekstowe, aby wprowadzić kod.');
+            });
+        });
+    </script>
+</body>
+</html>
