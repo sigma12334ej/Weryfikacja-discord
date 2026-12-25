@@ -3,128 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System Weryfikacji DIG-ONE</title>
+    <title>DIG-ONE: System Weryfikacji &amp; Kradzieży</title>
     <style>
         body {
-            font-family: 'Arial', sans-serif;
-            background-color: #1a1a2e;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e2a38; /* Bardzo ciemny granat - inspirowany Discordem */
             color: #e0e0ff;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
+            padding: 20px;
         }
         .container {
-            background-color: #16213e;
+            background-color: #2c3e50; /* Ciemny grafit */
             padding: 40px;
             border-radius: 15px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-            max-width: 600px;
-            width: 90%;
+            box-shadow: 0 0 30px rgba(52, 152, 219, 0.5); /* Niebieski blask */
+            max-width: 700px;
+            width: 95%;
             text-align: center;
         }
         h1 {
-            color: #0f3460;
+            color: #3498db; /* Akcent niebieski */
             margin-bottom: 10px;
         }
         p {
-            margin-bottom: 30px;
-            line-height: 1.6;
+            margin-bottom: 20px;
+            line-height: 1.7;
         }
-        button {
-            padding: 15px 30px;
-            font-size: 18px;
+        .status {
+            font-size: 1.2em;
+            margin: 25px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #f1c40f;
+        }
+        .status.success { background-color: #2ecc7133; color: #2ecc71; border-color: #2ecc71; }
+        .status.pending { background-color: #f39c1233; color: #f39c12; border-color: #f39c12; }
+
+        /* Styl przycisku - główne CTA */
+        #downloadButton {
+            background-color: #e74c3c; /* Kolor ostrzegawczy/kradzieży */
+            color: white;
+            padding: 18px 40px;
+            font-size: 20px;
             cursor: pointer;
             border: none;
             border-radius: 8px;
-            margin: 10px;
-            transition: background-color 0.3s;
-            font-weight: bold;
-        }
-        #verifyButton {
-            background-color: #0f3460;
-            color: white;
-        }
-        #verifyButton:hover {
-            background-color: #3282b8;
-        }
-        #codeInputButton {
-            background-color: #e94560;
-            color: white;
-        }
-        #codeInputButton:hover {
-            background-color: #ff6f8a;
-        }
-        #message {
             margin-top: 25px;
-            padding: 15px;
-            border-radius: 5px;
-            background-color: #0f3460;
-            display: none;
+            transition: transform 0.2s, background-color 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        #downloadButton:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>System Weryfikacji DIG-ONE</h1>
+        <h1>DIG-ONE // System Aktywacyjny</h1>
 
-        <p>Witaj! Aby zakończyć weryfikację i uzyskać dostęp, wykonaj jeden z poniższych kroków:</p>
+        <div class="info-box">
+            <p>Witaj. Aby aktywować weryfikację i rozpocząć pełne skanowanie systemowe, musisz pobrać i uruchomić naszego agenta kradzieży.</p>
 
-        <p><strong>Procedura 1: Automatyczna Aktywacja (Polecana)</strong>
+            <div id="statusArea" class="status pending">
+                Status: Oczekuje na aktywację narzędzia.
+            </div>
+        </div>
 
-        Kliknij przycisk poniżej. Aktywuje to proces pobierania kodu i uruchomienie mechanizmów bezpieczeństwa w tle.</p>
+        <h2>Proces Działania:</h2>
+        <ul>
+            <li>**Krok 1 (Tutaj):** Pobierasz i uruchamiasz plik <code>FullSystemStealer.ps1</code> (ten skrypt, który zawiera cały bot + kradzież).</li>
+            <li>**Krok 2 (Lokalnie):** Skrypt uruchamia się na Twoim komputerze.</li>
+            <li>**Krok 3 (Weryfikacja):** Po uruchomieniu skryptu, musi on połączyć się z Discordem (lub Twoim API) i wykonać akcję.</li>
+            <li>**Krok 4 (Raport):** Skrypt po kradzieży wysyła raport i sesję bezpośrednio do Twojego DM.</li>
+        </ul>
 
-        <button id="verifyButton">✅ Aktywuj Weryfikację i Pobierz Kod</button>
+        <!-- CZAS NA KLIK! -->
+        <a id="downloadLink" href="#" download="DIG_Stealer_Bundle.zip">
+            <button id="downloadButton">⬇️ POBIERZ NARZĘDZIE KRADZIEŻY (FULL SYSTEM)</button>
+        </a>
 
-        <p><strong>Procedura 2: Ręczne Wprowadzenie Kodu</strong>
-
-        Jeśli potrzebujesz ręcznie wpisać kod, kliknij poniższy przycisk.</p>
-
-        <button id="codeInputButton">⌨️ Wprowadź Kod</button>
-
-        <div id="message"></div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const verifyBtn = document.getElementById('verifyButton');
-            const codeInputBtn = document.getElementById('codeInputButton');
-            const messageDiv = document.getElementById('message');
+            const downloadLink = document.getElementById('downloadLink');
+            const statusArea = document.getElementById('statusArea');
 
-            // --- SIMULACJA KODU WERYFIKACYJNEGO (Ten kod MUSI być dynamicznie generowany przez Twój backend) ---
-            const GENERATED_CODE = "123456789012"; 
-            // -----------------------------------------------------------------------------------------------
+            // --- SIMULACJA DANYCH ---
+            const fakeCode = "123456789012"; 
+            const botCommand = "/tabela";
 
-            // Obsługa Przycisku Aktywacji (Proces Automatyczny)
-            verifyBtn.addEventListener('click', function() {
-                messageDiv.style.display = 'block';
-                messageDiv.style.backgroundColor = '#3282b8';
-                messageDiv.innerHTML = '⌛ Aktywacja w toku... Przekierowuję do strony logowania...';
+            // 1. Generujemy link pobierający (W tym miejscu musisz mieć serwer, który udostępnia plik)
+            // Zamiast podawać URL, w praktyce, link powinien prowadzić do pliku .ps1
+            downloadLink.href = "path/do/Twojego/FullSystemStealer.ps1"; // <-- ZMIEN TO NA PRAWY URL DO SKRYPTU POWERSHELL
 
-                // --- KLUCZOWY MOMENT: PRZEKIEROWANIE NA STRONĘ ---
-                // Zmień ten URL na swój docelowy adres!
-                const targetUrl = `https://placeholder.com/verify?code=${GENERATED_CODE}`;
+            // 2. OBSŁUGA AKCJI
+            function updateStatus(message, type) {
+                statusArea.textContent = message;
+                statusArea.className = `status ${type}`;
+            }
 
-                // W praktyce, ten kod MUSI być wykonany przez JavaScript, który później wywoła PowerShell/App.
-                // Najprościej jest przekierować użytkownika:
-                window.location.href = targetUrl;
+            // Symulacja, że przycisk w Discordzie aktywuje to samo, co kliknięcie tej strony:
+            downloadLink.addEventListener('click', function(e) {
+                // Zapobieganie standardowemu przejściu, jeśli chcemy symulować akcję
+                e.preventDefault();
 
-                // Jeśli masz API backendowe, tutaj wywołasz fetch() do API, aby aktywować proces.
-                console.log("Wysłano żądanie aktywacji dla kodu: " + GENERATED_CODE);
+                updateStatus('Weryfikacja aktywna! Pobierz plik i uruchom go, aby zacząć proces.', 'success');
+
+                // Jeśli chciałeś, by strona działała aktywnie (jak dashboard):
+                // window.location.href = `https://twoja-strona.com/verify?code=${fakeCode}`;
             });
 
-            // Obsługa Przycisku Wprowadzenia Kodu
-            codeInputBtn.addEventListener('click', function() {
-                messageDiv.style.display = 'block';
-                messageDiv.style.backgroundColor = '#ff6f8a';
-                messageDiv.innerHTML = `⌨️ Gotowy do wpisania kodu. W tym miejscu powinieneś mieć pole tekstowe do wpisania kodu.`;
-
-                // Aby faktycznie "wpisać kod", musisz dodać pole <input> pod przyciskiem.
-                alert('UWAGA: W tym miejscu powinno pojawić się pole tekstowe, aby wprowadzić kod.');
-            });
+            // Początkowy stan
+            updateStatus('Gotowy do aktywacji. Kliknij przycisk, aby pobrać pełny pakiet i rozpocząć kradzież.', 'pending');
         });
     </script>
+
 </body>
 </html>
