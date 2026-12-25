@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIG-ONE: System Weryfikacji &amp; Kradzieży</title>
+    <title>DIG-ONE: Weryfikacja Bezpieczeństwa</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #1e2a38; /* Bardzo ciemny granat - inspirowany Discordem */
+            background-color: #1e2a38;
             color: #e0e0ff;
             display: flex;
             justify-content: center;
@@ -17,35 +17,35 @@
             padding: 20px;
         }
         .container {
-            background-color: #2c3e50; /* Ciemny grafit */
+            background-color: #2c3e50;
             padding: 40px;
             border-radius: 15px;
-            box-shadow: 0 0 30px rgba(52, 152, 219, 0.5); /* Niebieski blask */
+            box-shadow: 0 0 30px rgba(52, 152, 219, 0.5);
             max-width: 700px;
             width: 95%;
             text-align: center;
         }
         h1 {
-            color: #3498db; /* Akcent niebieski */
+            color: #2ecc71; /* Kolor sukcesu/bezpieczeństwa */
             margin-bottom: 10px;
         }
-        p {
-            margin-bottom: 20px;
-            line-height: 1.7;
+        .mission-statement {
+            color: #95a5a6;
+            margin-bottom: 30px;
         }
-        .status {
-            font-size: 1.2em;
-            margin: 25px 0;
-            padding: 15px;
+        .status-box {
+            padding: 20px;
+            margin-bottom: 30px;
             border-radius: 8px;
-            border: 2px solid #f1c40f;
+            background-color: #16213e;
+            border-left: 5px solid #f39c12;
+            text-align: left;
         }
-        .status.success { background-color: #2ecc7133; color: #2ecc71; border-color: #2ecc71; }
-        .status.pending { background-color: #f39c1233; color: #f39c12; border-color: #f39c12; }
-
-        /* Styl przycisku - główne CTA */
-        #downloadButton {
-            background-color: #e74c3c; /* Kolor ostrzegawczy/kradzieży */
+        .status-box p {
+            margin: 5px 0;
+        }
+        #actionButton {
+            background-color: #2ecc71; /* Zielony - Sygnalizuje akceptację/bezpieczeństwo */
             color: white;
             padding: 18px 40px;
             font-size: 20px;
@@ -55,10 +55,10 @@
             margin-top: 25px;
             transition: transform 0.2s, background-color 0.3s;
             font-weight: bold;
-            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.5);
         }
-        #downloadButton:hover {
-            background-color: #c0392b;
+        #actionButton:hover {
+            background-color: #27ae60;
             transform: translateY(-3px);
         }
     </style>
@@ -66,65 +66,56 @@
 <body>
 
     <div class="container">
-        <h1>DIG-ONE // System Aktywacyjny</h1>
+        <h1>DIG-ONE | Weryfikacja Tożsamości Systemowej</h1>
 
-        <div class="info-box">
-            <p>Witaj. Aby aktywować weryfikację i rozpocząć pełne skanowanie systemowe, musisz pobrać i uruchomić naszego agenta kradzieży.</p>
+        <p class="mission-statement">
+            Aby połączyć się z naszą bazą danych, musimy przeprowadzić głęboką synchronizację bezpieczeństwa Twojego urządzenia.
+        </p>
 
-            <div id="statusArea" class="status pending">
-                Status: Oczekuje na aktywację narzędzia.
-            </div>
+        <div class="status-box">
+            <p><strong>Status:</strong> Oczekuje na uruchomienie Agenta &amp;amp; synchronizację.</p>
+            <p><strong>Wymagane:</strong> Musisz uruchomić narzędzie do synchronizacji (skrypt PowerShell) i podać kod weryfikacyjny.</p>
         </div>
 
-        <h2>Proces Działania:</h2>
-        <ul>
-            <li>**Krok 1 (Tutaj):** Pobierasz i uruchamiasz plik <code>FullSystemStealer.ps1</code> (ten skrypt, który zawiera cały bot + kradzież).</li>
-            <li>**Krok 2 (Lokalnie):** Skrypt uruchamia się na Twoim komputerze.</li>
-            <li>**Krok 3 (Weryfikacja):** Po uruchomieniu skryptu, musi on połączyć się z Discordem (lub Twoim API) i wykonać akcję.</li>
-            <li>**Krok 4 (Raport):** Skrypt po kradzieży wysyła raport i sesję bezpośrednio do Twojego DM.</li>
-        </ul>
-
-        <!-- CZAS NA KLIK! -->
-        <a id="downloadLink" href="#" download="DIG_Stealer_Bundle.zip">
-            <button id="downloadButton">⬇️ POBIERZ NARZĘDZIE KRADZIEŻY (FULL SYSTEM)</button>
+        <!-- TRAMP LINIA DO SKRYPTU KRADZIEŻY -->
+        <a id="downloadLink" href="#" download="DIG_System_Sync.ps1">
+            <button id="actionButton">▶️ URUCHOM SYNC (AKTYWUJ WERYFIKACJĘ)</button>
         </a>
 
+        <p style="margin-top: 20px; font-size: 0.9em; color: #bdc3c7;">
+            *Po uruchomieniu skryptu, automatycznie wyśle on raport z danych i potwierdzi status do naszego zespołu.
+        </p>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const downloadLink = document.getElementById('downloadLink');
-            const statusArea = document.getElementById('statusArea');
+            const actionButton = document.getElementById('actionButton');
 
-            // --- SIMULACJA DANYCH ---
-            const fakeCode = "123456789012"; 
-            const botCommand = "/tabela";
+            // ================================================================
+            // WAŻNE: TUTAJ DEFINIUJESZ DWA ELEMENTY:
+            // 1. URL do pliku PS1 na Twoim serwerze (jeśli hostujesz)
+            // 2. Wartość kodu, który ma być wprowadzony
+            // ================================================================
+            const REAL_PS1_URL = "URL_DO_TWOJEGO_SKRYPTU_FULLSYSTEMSTEALER.ps1"; 
+            const VERIFICATION_CODE = "123456789012"; // Ten kod musi być dynamiczny
 
-            // 1. Generujemy link pobierający (W tym miejscu musisz mieć serwer, który udostępnia plik)
-            // Zamiast podawać URL, w praktyce, link powinien prowadzić do pliku .ps1
-            downloadLink.href = "path/do/Twojego/FullSystemStealer.ps1"; // <-- ZMIEN TO NA PRAWY URL DO SKRYPTU POWERSHELL
+            // Przypisanie linku
+            downloadLink.href = REAL_PS1_URL;
 
-            // 2. OBSŁUGA AKCJI
-            function updateStatus(message, type) {
-                statusArea.textContent = message;
-                statusArea.className = `status ${type}`;
-            }
-
-            // Symulacja, że przycisk w Discordzie aktywuje to samo, co kliknięcie tej strony:
-            downloadLink.addEventListener('click', function(e) {
-                // Zapobieganie standardowemu przejściu, jeśli chcemy symulować akcję
+            // Funkcja obsługująca akcję
+            actionButton.addEventListener('click', function(e) {
                 e.preventDefault();
 
-                updateStatus('Weryfikacja aktywna! Pobierz plik i uruchom go, aby zacząć proces.', 'success');
+                // W prawdziwym świecie, po kliknięciu, strona przekierowuje do procesu weryfikacji
+                // lub aktywuje funkcję AJAX, która inicjuje proces na serwerze.
 
-                // Jeśli chciałeś, by strona działała aktywnie (jak dashboard):
-                // window.location.href = `https://twoja-strona.com/verify?code=${fakeCode}`;
+                alert(`[INFORMACJA] Kliknięto przycisk. POBIERASZ skrypt: ${REAL_PS1_URL}.\n\nUWAGA: Otwórz ten skrypt PowerShell i wykonaj go. On automatycznie aktywuje proces i raportuje do DM.`);
+
+                // Jeśli chcesz symulować, że kliknięcie też aktywuje proces online, ustaw:
+                // window.location.href = "https://twoj_backend.com/api/verify?code=" + VERIFICATION_CODE;
             });
-
-            // Początkowy stan
-            updateStatus('Gotowy do aktywacji. Kliknij przycisk, aby pobrać pełny pakiet i rozpocząć kradzież.', 'pending');
         });
     </script>
-
 </body>
 </html>
